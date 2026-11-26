@@ -1,15 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 import { sleep } from '../sleep';
 import type { IUser } from '../types';
 
 
 export function Users() {
-  const [signedIn, setSignedIn] = useState(false);
 
-
-  const { data, isLoading } = useQuery({
-    enabled: signedIn,
+  const { data, isLoading, refetch } = useQuery({
+    enabled: false,
     queryKey: ['users'],
     queryFn: async (): Promise<IUser[]> => {
       await sleep();
@@ -22,7 +19,7 @@ export function Users() {
     <div className="p-2">
       <button
         type="button"
-        onClick={() => setSignedIn(true)}
+        onClick={() => refetch()}
         className="bg-blue-600 text-white px-4 py-2 rounded-lg"
       >
         Logar
