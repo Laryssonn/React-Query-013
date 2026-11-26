@@ -1,12 +1,6 @@
-import { QueryClient, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+import type { IUser } from '../types';
 
-interface IUser {
-  id: number;
-  name: string;
-  email: string;
-}
-
-const queryClient = new QueryClient();
 
 export function Users() {
   const { data } = useQuery({
@@ -15,7 +9,7 @@ export function Users() {
       const response = await fetch('http://localhost:3000/users');
       return response.json();
     }
-  }, queryClient);
+  });
 
   return (
     <div>
