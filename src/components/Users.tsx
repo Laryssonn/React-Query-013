@@ -5,6 +5,7 @@ import type { IUser } from '../types';
 
 export function Users() {
   const { data, isLoading } = useQuery({
+    enabled: false,
     queryKey: ['users'],
     queryFn: async (): Promise<IUser[]> => {
       await sleep();
