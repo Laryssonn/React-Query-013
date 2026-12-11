@@ -5,7 +5,7 @@ import type { IUser } from '../types';
 
 export function Users() {
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading, isPending, isFetching, refetch } = useQuery({
     enabled: false,
     queryKey: ['users'],
     queryFn: async (): Promise<IUser[]> => {
@@ -14,6 +14,7 @@ export function Users() {
       return response.json();
     }
   });
+  console.log({ isPending });
 
   return (
     <div className="p-2">
@@ -26,6 +27,8 @@ export function Users() {
       </button>
 
       {isLoading && <div className="text-red-500"> Carregando... </div>}
+      {!isLoading && isFetching && <small className="text-red-500"> Fetching... </small>}
+
       {data?.map(user => (
         <div key={user.id}>
           <strong className="block"> {user.name}</strong>
