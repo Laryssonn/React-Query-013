@@ -5,13 +5,15 @@ import type { IUser } from '../types';
 
 export function Users() {
 
-  const { data, isLoading, isPending, isFetching, refetch } = useQuery({
+  const { data, isLoading, isPending, isFetching, refetch, isError, error } = useQuery({
     enabled: true,
     queryKey: ['users'],
     staleTime: 10000,
     gcTime: 5000,
+    refetchInterval: false,
+    retry: 2,
+    retryDelay: 1000,
     refetchOnWindowFocus: false,
-    refetchInterval: 5000,
     queryFn: async (): Promise<IUser[]> => {
       await sleep();
       const response = await fetch('http://localhost:3000/users');
@@ -19,6 +21,7 @@ export function Users() {
     }
   });
   console.log({ isPending });
+  console.log({ isError });
 
   return (
     <div className="p-2">
@@ -30,6 +33,7 @@ export function Users() {
         Logar
       </button>
 
+      {error && <div className="text-red-500">{error.message} </div>}
       {isLoading && <div className="text-red-500"> Carregando... </div>}
       {!isLoading && isFetching && <small className="text-red-500"> Fetching... </small>}
 
