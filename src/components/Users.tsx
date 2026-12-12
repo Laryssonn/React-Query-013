@@ -8,12 +8,6 @@ export function Users() {
   const { data, isLoading, isPending, isFetching, refetch, isError, error } = useQuery({
     enabled: true,
     queryKey: ['users'],
-    staleTime: 10000,
-    gcTime: 5000,
-    refetchInterval: false,
-    retry: 2,
-    retryDelay: 1000,
-    refetchOnWindowFocus: false,
     queryFn: async (): Promise<IUser[]> => {
       await sleep();
       const response = await fetch('http://localhost:3000/users');
