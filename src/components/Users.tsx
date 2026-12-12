@@ -1,19 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { sleep } from '../sleep';
-import type { IUser } from '../types';
-
+import { useUsers } from '../hooks/useUsers';
 
 export function Users() {
 
-  const { data, isLoading, isPending, isFetching, refetch, isError, error } = useQuery({
-    enabled: true,
-    queryKey: ['users'],
-    queryFn: async (): Promise<IUser[]> => {
-      await sleep();
-      const response = await fetch('http://localhost:3000/users');
-      return response.json();
-    }
-  });
+  const { users, isLoading, isPending, isFetching, refetch, isError, error } = useUsers();
   console.log({ isPending });
   console.log({ isError });
 
@@ -31,7 +20,7 @@ export function Users() {
       {isLoading && <div className="text-red-500"> Carregando... </div>}
       {!isLoading && isFetching && <small className="text-red-500"> Fetching... </small>}
 
-      {data?.map(user => (
+      {users.map(user => (
         <div key={user.id}>
           <strong className="block"> {user.name}</strong>
           <small>{user.email}</small>
